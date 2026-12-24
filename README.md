@@ -2,9 +2,9 @@
 ロボットシステム学2026の課題1提出用のリポジトリ
 
 # bigprintコマンド
-![test](https://github.com/keiji-sunnyrain/robosys2026/actions/workflows/test.yml/badge.svg)
+![test](https://github.com/keiji-sunnyrain/robosys2026/actions/workflows/test.yml/badge.svg)<br>
 
-標準入出力での入力やコマンドの後に続く文字列をアスキーアートのように特定の記号の並びで表現した物として出力できます。
+標準入出力での入力やコマンドの後に続く文字列をアスキーアートのように特定の記号の並びで表現した物として出力できます。<br>
 
 # コマンドの使い方:
 `$ ./bigprint text`<br>
