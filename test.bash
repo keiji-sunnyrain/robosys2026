@@ -1,4 +1,4 @@
-#!/bin/bash 
+#!/bin/bash
 # SPDX-FileCopyrightText: 2026 Keiji Fujie
 # SPDX-License-Identifier: BSD-3-Clause
 ng () {
@@ -14,7 +14,7 @@ out=$(./bigprint A)
 [ "$?" = 0 ]                       || ng "$LINENO"
 [ "$(echo "$out" | wc -l)" = 7 ]   || ng "$LINENO"
 
-# -c で指定した記号が使われ、デフォルトの # は使われない
+# -c で指定した記号が使われる
 out=$(./bigprint -c '@' A)
 [ "$?" = 0 ]                       || ng "$LINENO"
 echo "$out" | grep -q '@'          || ng "$LINENO"
@@ -30,13 +30,41 @@ out=$(./bigprint -c '■' A)
 [ "$?" = 0 ]                       || ng "$LINENO"
 echo "$out" | grep -q '■'          || ng "$LINENO"
 
+# 複数行の標準入力: 5行 × 7 = 35行
+out=$(seq 5 | ./bigprint)
+[ "$?" = 0 ]                       || ng "$LINENO"
+[ "$(echo "$out" | wc -l)" = 35 ]  || ng "$LINENO"
+
+# 10文字を超える入力は折り返される
+out=$(./bigprint ABCDEFGHIJK)
+[ "$?" = 0 ]                       || ng "$LINENO"
+[ "$(echo "$out" | wc -l)" = 14 ]  || ng "$LINENO"
+
+# 引数と標準入力が両方あるときは引数が優先
+out=$(echo Z | ./bigprint A)
+[ "$(echo "$out" | wc -l)" = 7 ]   || ng "$LINENO"
+
 ### STRANGE INPUT ###
-out=$(echo あいう | ./bigprint)    # 表示できない値を入力してみる
-[ "$?" = 1 ]      || ng "$LINENO"  # 終了ステータスが1なのを確認
+# 途中まで出力せず、標準出力は空で終了ステータス1
+out=$(echo "aあ" | ./bigprint 2>/dev/null)
+[ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(echo | ./bigprint)           # なにも入力しない
-[ "$?" = 1 ]      || ng "$LINENO"  # 異常終了する
+# エラーメッセージは標準エラー出力に出る
+err=$(echo "あ" | ./bigprint 2>&1 >/dev/null)
+[ -n "${err}" ]   || ng "$LINENO"
+
+# -c に2文字以上
+out=$(./bigprint -c ab A 2>/dev/null)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo あいう | ./bigprint)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo | ./bigprint)
+[ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
 [ "${res}" = 0 ] && echo OK
