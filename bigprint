@@ -54,8 +54,13 @@ if unsupported:
     sys.exit(1)
 
 # 出力
-for line in merged.split("\n"):
-    for i in range(0, len(line), 10):
-        print_big(line[i:i+10], args.char)
+try:
+    for line in merged.split("\n"):
+        for i in range(0, len(line), 10):
+            print_big(line[i:i+10], args.char)
+except BrokenPipeError:
+    sys.exit(0)
+except KeyboardInterrupt:
+    sys.exit(1)
 
 sys.exit(0)
