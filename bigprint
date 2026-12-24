@@ -36,20 +36,26 @@ if args.text:
     for word in args.text:
         merged+=word
         merged+=" "
-    if merged.strip() == "":
-        sys.exit(1)
-    for line in merged.split("\n"):
-        for i in range(0, len(line), 10):
-            print_big(line[i:i+10], args.char)
 else:
     # 標準入力
     for line in sys.stdin:
         merged+=line
         merged+=" "
-    if merged.strip() == "":
-        sys.exit(1)
-    for line in merged.split("\n"):
-        for i in range(0, len(line), 10):
-            print_big(line[i:i+10], args.char)
 
-print()
+# 空の入力のチェック
+if merged.strip() == "":
+    print("エラー: 表示する文字列が必要です", file=sys.stderr)
+    sys.exit(1)
+
+# 未対応文字のチェック
+unsupported = sorted({ch for ch in merged if ch != "\n" and ch not in letter_data})
+if unsupported:
+    print("エラー: 未対応の文字が含まれています: " + " ".join(unsupported), file=sys.stderr)
+    sys.exit(1)
+
+# 出力
+for line in merged.split("\n"):
+    for i in range(0, len(line), 10):
+        print_big(line[i:i+10], args.char)
+
+sys.exit(0)
