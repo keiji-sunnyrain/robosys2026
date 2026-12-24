@@ -19,6 +19,11 @@ parser.add_argument("-c", "--char", default="#")
 parser.add_argument("text", nargs="*")
 args = parser.parse_args()
 
+# -c のチェック（1文字だけ）
+if len(args.char) != 1:
+    print("エラー:''には1文字だけ入力してください", file=sys.stderr)
+    sys.exit(1)
+
 if unicodedata.east_asian_width(args.char) in ("F", "W"):
     spase_num = 2
 else:
