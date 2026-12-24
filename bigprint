@@ -38,9 +38,10 @@ if args.text:
         merged+=" "
 else:
     # 標準入力
-    for line in sys.stdin:
-        merged+=line
-        merged+=" "
+    if args.text:
+        merged = " ".join(args.text)
+    else:
+        merged = sys.stdin.read().rstrip("\n")
 
 # 空の入力のチェック
 if merged.strip() == "":
